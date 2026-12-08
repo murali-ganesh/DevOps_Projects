@@ -45,3 +45,16 @@ flowchart TD
     B --> R2["acme/java-runtime:1.x\n(JRE Runtime)"]
     R1 --> A1["team-a/orders-api:2.3.1\n(Healthchecked Microservice)"]
     R2 --> A2["team-b/billing:4.0.0"]
+
+image-factory/
+├── base/
+│   └── Dockerfile              # Hardened Ubuntu 26.04 org base image (acme/base)
+├── python-runtime/
+│   └── Dockerfile              # Python 3 runtime with pre-configured venv (acme/python-runtime)
+├── sample-app/
+│   ├── app.py                  # Lightweight HTTP service demonstrating inheritance
+│   └── Dockerfile              # Non-root application image with HEALTHCHECK (team-a/orders-api)
+├── docs/
+│   ├── BASE-IMAGE-STANDARD.md  # Engineering standards & image size benchmarks
+│   └── PROMOTION-SOP.md        # PLT-SOP-006 promotion gates & rollback runbook
+└── README.md
